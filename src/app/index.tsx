@@ -1,3 +1,5 @@
+import Header from "@/components/Header";
+import MyButton from "@/components/MyButton";
 import { FlatList, Text, View } from "react-native";
 
 export default function Index() {
@@ -22,21 +24,37 @@ export default function Index() {
   return (
     <View
       style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
+        backgroundColor: "gray",
+        width: "100%",
+        height: "100%",
       }}
     >
-      <FlatList
-        data={expenseData}
-        keyExtractor={(item) => item.id.toString()}
-        renderItem={({ item }) => (
-          <View>
-            <Text>{item.title}</Text>
-            <Text>{item.id}</Text>
-          </View>
-        )}
-      />
+      <Header />
+      <View
+        style={{
+          flex: 1,
+          backgroundColor: "#ffffff",
+          margin: 20,
+          borderRadius: 15,
+          justifyContent: "center",
+          alignItems: "center",
+        }}
+      >
+        <MyButton />
+        <FlatList
+          data={expenseData}
+          keyExtractor={(item) => item.id.toString()}
+          renderItem={({ item }) => (
+            <View
+              style={{
+                minHeight: "100%",
+              }}
+            >
+              <Text>{item.title}</Text>
+            </View>
+          )}
+        />
+      </View>
     </View>
   );
 }
