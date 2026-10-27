@@ -1,3 +1,4 @@
+import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import MyButton from "@/components/MyButton";
 import { Theme } from "@/components/theme/Theme";
@@ -25,8 +26,8 @@ export default function Index() {
   return (
     <View style={styles.root}>
       <Header />
+      <MyButton />
       <View style={styles.main_container}>
-        <MyButton />
         <FlatList
           data={expenseData}
           keyExtractor={(item) => item.id.toString()}
@@ -37,11 +38,14 @@ export default function Index() {
           )}
         />
       </View>
+      <Footer />
     </View>
   );
 }
 const styles = StyleSheet.create({
   root: {
+    flex: 1,
+    alignItems: "center",
     backgroundColor: Theme.colors.background,
     width: "100%",
     height: "100%",
@@ -49,7 +53,8 @@ const styles = StyleSheet.create({
   main_container: {
     flex: 1,
     backgroundColor: Theme.colors.container_color,
-    marginHorizontal: 35,
+    width: "85%",
+    marginVertical: 25,
     borderRadius: 30,
     justifyContent: "center",
     alignItems: "center",
