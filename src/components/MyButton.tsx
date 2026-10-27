@@ -16,7 +16,7 @@ const style = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     backgroundColor: "blue",
-    margin: 20,
+    marginTop: 15,
   },
   titleText: {
     fontSize: 20,

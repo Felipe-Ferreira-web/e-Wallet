@@ -1,3 +1,4 @@
+import { Theme } from "@/components/theme/Theme";
 import { StyleSheet, Text, View } from "react-native";
 
 export default function Header() {
@@ -12,10 +13,9 @@ const styles = StyleSheet.create({
   background: {
     flex: 1,
     alignItems: "center",
-    backgroundColor: "lightblue",
+    backgroundColor: Theme.colors.header,
     width: "100%",
     maxHeight: "4rem",
-    marginBottom: 50,
   },
   font: {
     flex: 1,
