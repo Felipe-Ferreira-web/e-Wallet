@@ -23,9 +23,9 @@ export default function Index() {
   ];
 
   return (
-    <View style={styles.main_container}>
+    <View style={styles.root}>
       <Header />
-      <View style={styles.header}>
+      <View style={styles.main_container}>
         <MyButton />
         <FlatList
           data={expenseData}
@@ -41,16 +41,16 @@ export default function Index() {
   );
 }
 const styles = StyleSheet.create({
-  main_container: {
+  root: {
     backgroundColor: Theme.colors.background,
     width: "100%",
     height: "100%",
   },
-  header: {
+  main_container: {
     flex: 1,
-    backgroundColor: Theme.colors.background,
-    margin: 20,
-    borderRadius: 15,
+    backgroundColor: Theme.colors.container_color,
+    marginHorizontal: 35,
+    borderRadius: 30,
     justifyContent: "center",
     alignItems: "center",
   },

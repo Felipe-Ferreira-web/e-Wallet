@@ -14,10 +14,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: "lightblue",
     width: "100%",
-    maxHeight: "5%",
+    maxHeight: "4rem",
+    marginBottom: 50,
   },
   font: {
     flex: 1,
     alignContent: "center",
+    color: "#ffff",
   },
 });
