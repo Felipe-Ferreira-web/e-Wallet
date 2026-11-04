@@ -1,14 +1,19 @@
-import { StyleSheet, Text, TouchableOpacity } from "react-native";
+import { useRouter } from "expo-router";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-export default function MainButton() {
+export default function MainButton(props: any) {
+  const router = useRouter();
+
   return (
-    <TouchableOpacity style={style.cont} onPress={() => console.log("pressed")}>
-      <Text>MainButton</Text>
+    <TouchableOpacity onPress={() => props.click}>
+      <View style={styles.cont}>
+        <Text>{props.name}</Text>
+      </View>
     </TouchableOpacity>
   );
 }
 
-const style = StyleSheet.create({
+const styles = StyleSheet.create({
   cont: {
     height: 48,
     width: "10rem",
@@ -17,10 +22,5 @@ const style = StyleSheet.create({
     alignItems: "center",
     backgroundColor: "blue",
     marginTop: 15,
-  },
-  titleText: {
-    fontSize: 20,
-    fontWeight: "bold",
-    color: "#ffffff",
   },
 });
