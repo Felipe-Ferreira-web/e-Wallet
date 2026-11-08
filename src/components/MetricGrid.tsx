@@ -5,13 +5,13 @@ export default function MetricGrid() {
   return (
     <View style={styles.grid}>
       <MetricCard
-        label="Expended this Month"
+        label="Spent this Month"
         value="R$0"
         goal="R$2,000"
         color="#ff6b6b"
       />
       <MetricCard
-        label="Expended Today"
+        label="Spent Today"
         value="R$0"
         goal="R$150"
         color="#4ecdc4"
