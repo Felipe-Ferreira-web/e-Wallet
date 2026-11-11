@@ -22,7 +22,7 @@ export default function MetricGrid() {
         goal="R$250"
         color="#ffd93d"
       />
-      <MetricCard label="Saved" value="R$0" goal="0" color="#6bcb77" />
+      <MetricCard label="Saved" value="R$0" goal="R$0" color="#6bcb77" />
     </View>
   );
 }
