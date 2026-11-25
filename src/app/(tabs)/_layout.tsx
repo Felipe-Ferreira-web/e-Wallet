@@ -26,7 +26,7 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="newExpense"
+        name="addTransaction"
         options={{
           title: "Add Expense",
           tabBarIcon: ({ color, size }) => (
