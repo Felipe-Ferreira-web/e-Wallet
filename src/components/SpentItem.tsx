@@ -3,16 +3,13 @@ import { StyleSheet, Text, View } from "react-native";
 type SpentItemProps = {
   name: string;
   value: number;
-  date: string;
 };
 
-export default function SpentItem({ name, value, date }: SpentItemProps) {
+export default function SpentItem({ name, value }: SpentItemProps) {
   return (
     <View style={styles.container}>
-      <Text style={styles.name}>{name}</Text>
-      <Text style={styles.info}>
-        {value},{date}
-      </Text>
+      <Text style={styles.name}>• {name}</Text>
+      <Text style={styles.info}>R$ {value}</Text>
     </View>
   );
 }

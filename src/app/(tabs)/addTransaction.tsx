@@ -1,6 +1,9 @@
+import { addTransaction } from "@/storage/transactions";
 import { colors, globalStyles } from "@/styles/global";
+import { router } from "expo-router";
 import { useState } from "react";
 import {
+  Alert,
   StyleSheet,
   Text,
   TextInput,
@@ -12,8 +15,23 @@ export default function AddMealScreen() {
   const [title, setTitle] = useState("");
   const [value, setValue] = useState("");
 
-  const handleAddTransaction = () => {
-    console.log({ title, value });
+  const handleAddTransaction = async () => {
+    if (!title || !value) {
+      Alert.alert("Error, Please enter a title and value to the transaction.");
+      return;
+    }
+
+    await addTransaction({
+      title,
+      value: Number(value),
+    });
+
+    setTitle("");
+    setValue("");
+
+    Alert.alert("Success", "Transaction added successfully!");
+
+    router.push("/");
   };
 
   return (
