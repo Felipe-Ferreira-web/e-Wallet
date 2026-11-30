@@ -10,7 +10,7 @@ import { ScrollView, Text } from "react-native";
 export default function HomeScreen() {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
 
-  const loadTransactiobns = async () => {
+  const loadTransactions = async () => {
     const data = await getTransactions();
     setTransactions(data);
     console.log("Loaded transactions:", data);
@@ -18,7 +18,7 @@ export default function HomeScreen() {
 
   useFocusEffect(
     useCallback(() => {
-      loadTransactiobns();
+      loadTransactions();
     }, []),
   );
 
@@ -27,7 +27,10 @@ export default function HomeScreen() {
       <Text style={globalStyles.title}>E-Wallet</Text>
       <HomeHeader />
       <MetricGrid />
-      <RecentTransactions transactions={transactions} />
+      <RecentTransactions
+        transactions={transactions}
+        onDelete={loadTransactions}
+      />
     </ScrollView>
   );
 }

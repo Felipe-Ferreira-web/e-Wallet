@@ -29,3 +29,13 @@ export const addTransaction = async (
   await AsyncStorage.setItem(TRANSACTIONS_KEY, JSON.stringify([newTransaction, ...transactions]));
   return newTransaction;
 };
+
+export const deleteTransaction = async (id: string): Promise<void> => {
+  const transactions = await getTransactions();
+  const filtered = transactions.filter((transaction) => transaction.id !== id);
+  await AsyncStorage.setItem(TRANSACTIONS_KEY, JSON.stringify(filtered));
+};
+
+export const clearAllTransactions = async (): Promise<void> => {
+  await AsyncStorage.removeItem(TRANSACTIONS_KEY);
+};

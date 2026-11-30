@@ -36,9 +36,9 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="expenses"
+        name="transactions"
         options={{
-          title: "All Expenses",
+          title: "All Transactions",
           tabBarIcon: ({ color, size }) => (
             // @ts-ignore
             <Ionicons name="list" size={size} color={color} />
