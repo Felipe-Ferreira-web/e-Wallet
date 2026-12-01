@@ -1,5 +1,6 @@
 import { deleteTransaction } from "@/storage/transactions";
 import { colors } from "@/styles/global";
+import * as Haptics from "expo-haptics";
 import { Alert, StyleSheet, Text, TouchableOpacity } from "react-native";
 
 type TransactionItemProps = {
@@ -26,6 +27,7 @@ export default function TransactionItem({
           style: "destructive",
           onPress: async () => {
             await deleteTransaction(id);
+            Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
             onDelete();
           },
         },

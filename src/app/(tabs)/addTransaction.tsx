@@ -1,5 +1,6 @@
 import { addTransaction } from "@/storage/transactions";
 import { colors, globalStyles } from "@/styles/global";
+import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
 import { useState } from "react";
 import {
@@ -28,6 +29,8 @@ export default function AddMealScreen() {
 
     setTitle("");
     setValue("");
+
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
 
     Alert.alert("Success", "Transaction added successfully!");
 
