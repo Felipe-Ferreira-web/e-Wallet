@@ -26,7 +26,7 @@ export default function HomeScreen() {
     <ScrollView style={globalStyles.container}>
       <Text style={globalStyles.title}>E-Wallet</Text>
       <HomeHeader />
-      <MetricGrid />
+      <MetricGrid transactions={transactions} />
       <RecentTransactions
         transactions={transactions}
         onDelete={loadTransactions}
