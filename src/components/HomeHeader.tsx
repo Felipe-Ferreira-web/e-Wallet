@@ -2,7 +2,7 @@ import { colors, globalStyles } from "@/styles/global";
 import { StyleSheet, Text, View } from "react-native";
 
 export default function HomeHeader() {
-  const currentDate = new Date().toLocaleDateString("pt-BR", {
+  const currentDate = new Date().toLocaleDateString("en-us", {
     weekday: "long",
     month: "long",
     day: "numeric",
