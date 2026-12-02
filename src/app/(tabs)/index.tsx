@@ -1,6 +1,7 @@
 import HomeHeader from "@/components/HomeHeader";
 import MetricGrid from "@/components/MetricGrid";
 import RecentTransactions from "@/components/RecentTransactions";
+import ReminderToggle from "@/components/ReminderToggle";
 import { getTransactions, Transaction } from "@/storage/transactions";
 import { globalStyles } from "@/styles/global";
 import { useFocusEffect } from "expo-router";
@@ -27,6 +28,7 @@ export default function HomeScreen() {
       <Text style={globalStyles.title}>E-Wallet</Text>
       <HomeHeader />
       <MetricGrid transactions={transactions} />
+      <ReminderToggle />
       <RecentTransactions
         transactions={transactions}
         onDelete={loadTransactions}
