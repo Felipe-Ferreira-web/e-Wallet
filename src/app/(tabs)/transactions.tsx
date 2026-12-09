@@ -44,6 +44,7 @@ export default function TransactionScreen() {
               id={transaction.id}
               title={transaction.title}
               value={transaction.value}
+              createdAt={transaction.createdAt}
               onDelete={loadTransactions}
             />
           ))
