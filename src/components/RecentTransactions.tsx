@@ -25,6 +25,7 @@ export default function RecentTransactions({
               id={transaction.id}
               title={transaction.title}
               value={transaction.value}
+              createdAt={transaction.createdAt}
               onDelete={onDelete}
             />
           ))
