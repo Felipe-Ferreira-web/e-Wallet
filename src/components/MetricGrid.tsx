@@ -6,25 +6,47 @@ type TransactionGridProps = {
   transactions: Transaction[];
 };
 
-export default function MetricGrid({ transactions }: TransactionGridProps) {
-  const totals = transactions.reduce(
-    (acc, transaction) => ({
-      value: acc.value + transaction.value,
-    }),
-    { value: 0 },
-  );
+function getTotalForPeriod(
+  transactions: Transaction[],
+  date: Date,
+  period: "month" | "day",
+): number {
+  const filteredTransactions = transactions.filter((transactions) => {
+    const transactionDate = new Date(transactions.createdAt);
 
+    if (period === "month") {
+      return (
+        transactionDate.getFullYear() === date.getFullYear() &&
+        transactionDate.getMonth() === date.getMonth()
+      );
+    }
+
+    return (
+      transactionDate.getFullYear() === date.getFullYear() &&
+      transactionDate.getMonth() === date.getMonth() &&
+      transactionDate.getDate() === date.getDate()
+    );
+  });
+
+  return filteredTransactions.reduce((totalValue, transaction) => {
+    const total = totalValue + transaction.value;
+
+    return total;
+  }, 0);
+}
+
+export default function MetricGrid({ transactions }: TransactionGridProps) {
   return (
     <View style={styles.grid}>
       <MetricCard
         label="Spent this Month"
-        value={`R$ ${totals.value}`}
+        value={`R$ ${getTotalForPeriod(transactions, new Date(), "month")}`}
         goal="R$2,000"
         color="#ff6b6b"
       />
       <MetricCard
         label="Spent Today"
-        value="R$ 0"
+        value={`R$ ${getTotalForPeriod(transactions, new Date(), "day")}`}
         goal="R$150"
         color="#4ecdc4"
       />
