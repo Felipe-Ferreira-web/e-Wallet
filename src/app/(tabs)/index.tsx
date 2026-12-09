@@ -24,7 +24,10 @@ export default function HomeScreen() {
   );
 
   return (
-    <ScrollView style={globalStyles.container}>
+    <ScrollView
+      style={globalStyles.container}
+      contentContainerStyle={{ paddingBottom: 70 }}
+    >
       <Text style={globalStyles.title}>E-Wallet</Text>
       <HomeHeader />
       <MetricGrid transactions={transactions} />
