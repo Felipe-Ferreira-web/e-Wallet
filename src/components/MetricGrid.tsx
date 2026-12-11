@@ -50,13 +50,6 @@ export default function MetricGrid({ transactions }: TransactionGridProps) {
         goal="R$150"
         color="#4ecdc4"
       />
-      <MetricCard
-        label="Types of Buys"
-        value="R$ 0"
-        goal="R$250"
-        color="#ffd93d"
-      />
-      <MetricCard label="Saved" value="R$ 0" goal="R$0" color="#6bcb77" />
     </View>
   );
 }

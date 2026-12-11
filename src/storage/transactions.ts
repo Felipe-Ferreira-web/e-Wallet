@@ -4,6 +4,7 @@ export type Transaction = {
   id: string;
   title: string;
   value: number;
+  category: TransactionCategory;
   createdAt: string;
 };
 
@@ -39,3 +40,13 @@ export const deleteTransaction = async (id: string): Promise<void> => {
 export const clearAllTransactions = async (): Promise<void> => {
   await AsyncStorage.removeItem(TRANSACTIONS_KEY);
 };
+
+export type TransactionCategory = 'Mercado' | 'Alimentação' | 'Transporte' | 'Saúde';
+  const Categorys = {
+    "Mercado": ["MERCADO", "SUPERMERCADO", "ATACADAO", "ASSAI", "CARREFOUR", "HORTIFRUTI", "ACOUGUE", "BAR", "ROLDAO"],
+    "Alimentação":["IFOOD", "PADARIA", "RESTAURANTE", "BURGER", "PIZZA", "LANCHONETE", "CAFE"],
+    "Transporte": ["UBER", "99APP", "POSTO", "SHELL", "IPIRANGA", "ESTACIONAMENTO", "SEM PARAR"],
+    "Saúde": ["DROGASIL", "DROGARIA", "FARMACIA", "PAGUE MENOS", "RAIA"]
+  }
+
+export const CATEGORY_LIST: TransactionCategory[] = ['Mercado', 'Alimentação', 'Transporte', 'Saúde']

@@ -1,4 +1,5 @@
-import { addTransaction } from "@/storage/transactions";
+import CategorySelector from "@/components/CategorySelector";
+import { addTransaction, TransactionCategory } from "@/storage/transactions";
 import { colors, globalStyles } from "@/styles/global";
 import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
@@ -15,9 +16,10 @@ import {
 export default function AddMealScreen() {
   const [title, setTitle] = useState("");
   const [value, setValue] = useState("");
+  const [category, setCategory] = useState<TransactionCategory | null>(null);
 
   const handleAddTransaction = async () => {
-    if (!title || !value) {
+    if (!title || !value || !category) {
       Alert.alert("Error, Please enter a title and value to the transaction.");
       return;
     }
@@ -25,10 +27,12 @@ export default function AddMealScreen() {
     await addTransaction({
       title,
       value: Number(value),
+      category,
     });
 
     setTitle("");
     setValue("");
+    setCategory(null);
 
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
 
@@ -57,6 +61,8 @@ export default function AddMealScreen() {
         value={value}
         onChangeText={setValue}
       />
+
+      <CategorySelector selected={category} onSelect={setCategory} />
 
       <TouchableOpacity style={styles.button} onPress={handleAddTransaction}>
         <Text style={styles.buttonText}>Add Transaction</Text>
@@ -92,5 +98,9 @@ const styles = StyleSheet.create({
     color: colors.background,
     fontSize: 16,
     fontWeight: "bold",
+  },
+  buttons_row: {
+    flex: 1,
+    flexDirection: "row",
   },
 });
