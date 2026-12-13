@@ -1,5 +1,7 @@
-import { deleteTransaction } from "@/storage/transactions";
+import { CATEGORY_STYLE } from "@/app/(tabs)/transactions";
+import { deleteTransaction, TransactionCategory } from "@/storage/transactions";
 import { colors } from "@/styles/global";
+import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import { Alert, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
@@ -9,6 +11,7 @@ type TransactionItemProps = {
   value: number;
   createdAt: string;
   onDelete: () => void;
+  category: TransactionCategory;
 };
 
 export default function TransactionItem({
@@ -17,6 +20,7 @@ export default function TransactionItem({
   value,
   createdAt,
   onDelete,
+  category,
 }: TransactionItemProps) {
   const handleLongPress = () => {
     Alert.alert(
@@ -39,7 +43,17 @@ export default function TransactionItem({
 
   return (
     <TouchableOpacity style={styles.container} onLongPress={handleLongPress}>
-      <Text style={styles.name}>• {title}</Text>
+      <View style={styles.title_row}>
+        <Text style={styles.name}>• {title}</Text>
+        <View style={styles.category_line}>
+          <Text style={styles.category}>{category}</Text>
+          <Ionicons
+            name={CATEGORY_STYLE[category].icon}
+            color={CATEGORY_STYLE[category].color}
+            size={16}
+          />
+        </View>
+      </View>
       <View style={styles.infos}>
         <Text style={styles.info}> R$ {value}</Text>
         <Text style={styles.info}>
@@ -71,5 +85,25 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: colors.textSecondary,
     marginTop: 4,
+  },
+  title_row: {
+    flex: 1,
+    flexDirection: "row",
+    gap: 2,
+    justifyContent: "space-around",
+  },
+  category: {
+    flex: 1,
+    flexDirection: "row",
+    textAlign: "end",
+    fontSize: 13,
+    color: colors.textSecondary,
+  },
+  category_line: {
+    flex: 1,
+    flexDirection: "row",
+    marginTop: 4,
+    alignItems: "center",
+    gap: 12,
   },
 });

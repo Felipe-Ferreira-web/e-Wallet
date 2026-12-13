@@ -9,6 +9,13 @@ import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 
+export const CATEGORY_STYLE = {
+  Mercado: { color: "#4CAF50", icon: "cart-outline" },
+  Saúde: { color: "#F44336", icon: "medkit-outline" },
+  Transporte: { color: "#2196F3", icon: "car-outline" },
+  Alimentação: { color: "#FF9800", icon: "fast-food-outline" },
+} as const;
+
 export default function TransactionScreen() {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
 
@@ -44,6 +51,7 @@ export default function TransactionScreen() {
               id={transaction.id}
               title={transaction.title}
               value={transaction.value}
+              category={transaction.category}
               createdAt={transaction.createdAt}
               onDelete={loadTransactions}
             />
